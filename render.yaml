@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: railsgirls
+    env: ruby
+    region: singapore
+    plan: free
+    buildCommand: "./bin/render-build.sh"
+    startCommand: "bundle exec puma -C config/puma.rb"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: railsgirls-db
+          property: connectionString
+      - key: RAILS_MASTER_KEY
+        sync: false
+      - key: RAILS_ENV
+        value: production
+
+databases:
+  - name: railsgirls-db
+    databaseName: railsgirls_production
+    user: railsgirls
+    plan: free
+    region: singapore
